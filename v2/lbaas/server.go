@@ -17,25 +17,23 @@ type ServerListParams struct {
 
 // ServerListItem is an item in the server list response.
 type ServerListItem struct {
-	Identifier string `json:"identifier"`
-	Name       string `json:"name"`
+	common.Resource
 }
 
 // ServerGetResponse represents the response of the server get endpoint.
 type ServerGetResponse struct {
-	CustomerIdentifier         *string              `json:"customer_identifier"`
-	ResellerIdentifier         string               `json:"reseller_identifier"`
-	CriticalOperationPassword  *string              `json:"critical_operation_password"`
-	CriticalOperationConfirmed bool                 `json:"critical_operation_confirmed"`
-	Identifier                 string               `json:"identifier"`
-	Name                       string               `json:"name"`
-	State                      common.State[string] `json:"state"`
-	IP                         string               `json:"ip"`
-	Port                       int                  `json:"port"`
-	Backend                    common.Resource      `json:"backend"`
-	HealthCheck                string               `json:"health_check"`
-	Redeploy                   bool                 `json:"redeploy"`
-	AutomationRules            []common.Resource    `json:"automation_rules"`
+	CustomerIdentifier         *string `json:"customer_identifier"`
+	ResellerIdentifier         string  `json:"reseller_identifier"`
+	CriticalOperationPassword  *string `json:"critical_operation_password"`
+	CriticalOperationConfirmed bool    `json:"critical_operation_confirmed"`
+	common.Resource
+	State           common.State[string] `json:"state"`
+	IP              string               `json:"ip"`
+	Port            int                  `json:"port"`
+	Backend         common.Resource      `json:"backend"`
+	HealthCheck     string               `json:"health_check"`
+	Redeploy        bool                 `json:"redeploy"`
+	AutomationRules []common.Resource    `json:"automation_rules"`
 }
 
 //counterfeiter:generate -o ../../fake/v2/lbaas . ServerAPI

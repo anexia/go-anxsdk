@@ -25,8 +25,7 @@ type ReferenceListParams struct {
 
 // ReferenceListItem is an LBaaS list row reduced to its identity and the relations that can filter it.
 type ReferenceListItem struct {
-	Identifier     string          `json:"identifier"`
-	Name           string          `json:"name"`
+	common.Resource
 	Frontend       common.Resource `json:"frontend"`
 	Backend        common.Resource `json:"backend"`
 	DefaultBackend common.Resource `json:"default_backend"`

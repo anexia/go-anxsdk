@@ -21,8 +21,7 @@ type ResourceListParams struct {
 
 // ResourceGetResponse represents the details of a core resource.
 type ResourceGetResponse struct {
-	Name            string            `json:"name"`
-	Identifier      string            `json:"identifier"`
+	common.Resource
 	ResourceType    common.Resource   `json:"resource_type"`
 	ServiceName     string            `json:"service_name"`
 	CreatedAt       string            `json:"created_at"`

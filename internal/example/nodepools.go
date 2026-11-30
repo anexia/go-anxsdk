@@ -2,7 +2,8 @@ package main
 
 import (
 	"context"
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"fmt"
 	"net/http"
 	"os"
@@ -31,7 +32,15 @@ func nodepools() {
 		panic(err)
 	}
 
-	outjson, _ := json.MarshalIndent(allNodepools, "", "  ")
+	outjson, err := json.Marshal(allNodepools)
+	if err != nil {
+		panic(err)
+	}
+
+	outjson, err = jsontext.AppendFormat(nil, outjson, jsontext.WithIndent("  "))
+	if err != nil {
+		panic(err)
+	}
 
 	fmt.Println(string(outjson))
 }

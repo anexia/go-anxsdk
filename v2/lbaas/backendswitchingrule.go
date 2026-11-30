@@ -16,14 +16,12 @@ type BackendSwitchingRuleListParams struct {
 
 // BackendSwitchingRuleListItem is an item in the backend switching rule list response.
 type BackendSwitchingRuleListItem struct {
-	Identifier string `json:"identifier"`
-	Name       string `json:"name"`
+	common.Resource
 }
 
 // BackendSwitchingRuleGetResponse represents the response of the backend switching rule get endpoint.
 type BackendSwitchingRuleGetResponse struct {
-	Identifier string `json:"identifier"`
-	Name       string `json:"name"`
+	common.Resource
 }
 
 //counterfeiter:generate -o ../../fake/v2/lbaas . BackendSwitchingRuleAPI
