@@ -16,8 +16,7 @@ type MapListParams struct {
 
 // MapListItem is an item in the map list response.
 type MapListItem struct {
-	Identifier string `json:"identifier"`
-	Name       string `json:"name"`
+	common.Resource
 }
 
 // MapGetResponse represents the response of the map get endpoint.

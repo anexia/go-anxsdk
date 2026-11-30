@@ -80,9 +80,8 @@ type NodepoolListItem common.Resource
 
 // NodepoolGetResponse represents the response of the nodepool get endpoint.
 type NodepoolGetResponse struct {
-	State      common.State[State] `json:"state,omitempty"`
-	Identifier string              `json:"identifier"`
-	Name       string              `json:"name"`
+	State common.State[State] `json:"state,omitempty"`
+	common.Resource
 
 	Cluster            common.Resource                         `json:"cluster"`
 	SyncSource         common.IDTitleTuple[SyncSource]         `json:"syncsource"`

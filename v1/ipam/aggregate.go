@@ -44,8 +44,7 @@ func (i AggregateListItem) GetID() string {
 
 // AggregateGetResponse represents the response of the aggregate get endpoint.
 type AggregateGetResponse struct {
-	Identifier  string         `json:"identifier"`
-	Name        string         `json:"name"`
+	common.Resource
 	Status      string         `json:"status"`
 	Description string         `json:"description"`
 	IsFull      bool           `json:"isFull"`

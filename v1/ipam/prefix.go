@@ -36,16 +36,10 @@ type PrefixFilteredParams struct {
 
 // PrefixListItem is an item in the prefix list response.
 type PrefixListItem struct {
-	Identifier          string           `json:"identifier"`
-	Name                string           `json:"name"`
+	common.Resource
 	DescriptionCustomer *string          `json:"description_customer"`
 	RouterRedundancy    *string          `json:"router_redundancy"`
 	Vlans               []PrefixVlanItem `json:"vlans"`
-}
-
-// GetID returns the Identifier of the PrefixListItem.
-func (i PrefixListItem) GetID() string {
-	return i.Identifier
 }
 
 // PrefixVlanItem represents a vlan that a prefix is inside of.
@@ -57,8 +51,7 @@ type PrefixVlanItem struct {
 
 // PrefixGetResponse represents the response of the prefix get endpoint.
 type PrefixGetResponse struct {
-	Identifier          string                          `json:"identifier"`
-	Name                string                          `json:"name"`
+	common.Resource
 	DescriptionCustomer *string                         `json:"description_customer"`
 	DescriptionInternal string                          `json:"description_internal"`
 	Version             AddressVersion                  `json:"version"`

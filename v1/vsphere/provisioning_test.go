@@ -3,7 +3,7 @@ package vsphere
 import (
 	"context"
 	"encoding/base64"
-	"encoding/json"
+	"encoding/json/v2"
 	"errors"
 	"net/http"
 	"net/http/httptest"
@@ -28,7 +28,7 @@ func TestProvisioningClient_Deprovision(t *testing.T) {
 
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
-		_ = json.NewEncoder(w).Encode(map[string]any{
+		_ = json.MarshalWrite(w, map[string]any{
 			"identifier":                 "vm-identifier",
 			"delete_will_be_executed_at": "2026-01-01T00:00:00Z",
 		})
