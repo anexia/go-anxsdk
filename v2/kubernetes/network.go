@@ -114,7 +114,10 @@ func (c *NodepoolNetworksClient) Get(ctx context.Context, identifier string) (No
 func (c *NodepoolNetworksClient) Update(ctx context.Context, identifier string, request NodepoolNetworkUpdateRequest) (NodepoolNetworkGetResponse, error) {
 	resp := NodepoolNetworkGetResponse{}
 	err := c.transport.Put(ctx, fmt.Sprintf("%s/v2/node_pool_network/%s", c.endpointRoot(), identifier), request, &resp)
-	return resp, common.MapTransportError(err)
+	if err != nil {
+		return NodepoolNetworkGetResponse{}, fmt.Errorf("error when updating nodepool network '%s' (%s): %w", identifier, request.Name, common.MapTransportError(err))
+	}
+	return resp, nil
 }
 
 // List returns a list of paged Networks.
