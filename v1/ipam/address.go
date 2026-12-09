@@ -51,22 +51,15 @@ type AddressFilteredParams struct {
 
 // AddressListItem is an item in the address list response.
 type AddressListItem struct {
-	Identifier          string      `json:"identifier"`
-	Name                string      `json:"name"`
+	common.Resource
 	DescriptionCustomer string      `json:"description_customer"`
 	Role                AddressRole `json:"role_text"`
 	RdnsName            *string     `json:"rdns_name"`
 }
 
-// GetID returns the Identifier if the AddressListItem.
-func (i AddressListItem) GetID() string {
-	return i.Identifier
-}
-
 // AddressGetResponse represents the response of the address get endpoint.
 type AddressGetResponse struct {
-	Identifier           string      `json:"identifier"`
-	Name                 string      `json:"name"`
+	common.Resource
 	DescriptionCustomer  string      `json:"description_customer"`
 	DescriptionInternal  string      `json:"description_internal"`
 	Version              int         `json:"version"`
@@ -90,8 +83,7 @@ type AddressCreateRequest struct {
 
 // AddressCreateResponse defines the response when creating or reserving an address.
 type AddressCreateResponse struct {
-	Identifier           string  `json:"identifier"`
-	Name                 string  `json:"name"`
+	common.Resource
 	DescriptionCustomer  *string `json:"description_customer"`
 	RoleText             string  `json:"role_text"`
 	AssignedResourceName *string `json:"assigned_resource_name"`
