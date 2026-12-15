@@ -2,7 +2,7 @@ package internal
 
 import (
 	"context"
-	"encoding/json"
+	"encoding/json/v2"
 	"errors"
 	"net/http"
 	"net/http/httptest"
@@ -38,7 +38,7 @@ func TestTransport_Get_Success(t *testing.T) {
 
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
-		_ = json.NewEncoder(w).Encode(map[string]any{
+		_ = json.MarshalWrite(w, map[string]any{
 			"data": map[string]any{
 				"message": "ok",
 			},
@@ -80,7 +80,7 @@ func TestTransport_Get_SuccessWithAllAttributes(t *testing.T) {
 
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
-		_ = json.NewEncoder(w).Encode(map[string]any{
+		_ = json.MarshalWrite(w, map[string]any{
 			"data": map[string]any{
 				"message": "ok",
 			},
@@ -117,13 +117,13 @@ func TestTransport_Post_Success(t *testing.T) {
 		assert.Equal(t, "application/json", r.Header.Get("Content-Type"))
 
 		var body map[string]any
-		_ = json.NewDecoder(r.Body).Decode(&body)
+		_ = json.UnmarshalRead(r.Body, &body)
 
 		assert.Equal(t, "value", body["key"])
 
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
-		_ = json.NewEncoder(w).Encode(map[string]any{
+		_ = json.MarshalWrite(w, map[string]any{
 			"data": map[string]any{
 				"id": "123",
 			},
@@ -162,7 +162,7 @@ func TestTransport_DeleteWithResponse_Success(t *testing.T) {
 
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
-		_ = json.NewEncoder(w).Encode(map[string]any{
+		_ = json.MarshalWrite(w, map[string]any{
 			"id": "123",
 		})
 	})
@@ -357,12 +357,12 @@ func TestTransport_PreValidate_SendsValidRequest(t *testing.T) {
 		serverHits.Add(1)
 
 		var body map[string]any
-		_ = json.NewDecoder(r.Body).Decode(&body)
+		_ = json.UnmarshalRead(r.Body, &body)
 		assert.Equal(t, "value", body["key"])
 
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
-		_ = json.NewEncoder(w).Encode(map[string]any{"id": "123"})
+		_ = json.MarshalWrite(w, map[string]any{"id": "123"})
 	})
 	defer ts.Close()
 
@@ -395,7 +395,7 @@ func TestTransport_PreValidate_SkippedForNonValidator(t *testing.T) {
 		serverHits.Add(1)
 
 		var body map[string]any
-		_ = json.NewDecoder(r.Body).Decode(&body)
+		_ = json.UnmarshalRead(r.Body, &body)
 		assert.Equal(t, "value", body["key"])
 
 		w.WriteHeader(http.StatusOK)
@@ -437,7 +437,7 @@ func TestTransport_PreValidate_SkippedForBodylessRequests(t *testing.T) {
 	// arrange
 	ts := newTestServer(t, func(w http.ResponseWriter, _ *http.Request) {
 		w.WriteHeader(http.StatusOK)
-		_ = json.NewEncoder(w).Encode(map[string]any{})
+		_ = json.MarshalWrite(w, map[string]any{})
 	})
 	defer ts.Close()
 

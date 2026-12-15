@@ -16,8 +16,7 @@ type SslListParams struct {
 
 // SslListItem is an item in the ssl list response.
 type SslListItem struct {
-	Identifier string `json:"identifier"`
-	Name       string `json:"name"`
+	common.Resource
 }
 
 // SslGetResponse represents the response of the ssl get endpoint.

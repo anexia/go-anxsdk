@@ -16,32 +16,25 @@ type ACLListParams struct {
 
 // ACLListItem is an item in the acl list response.
 type ACLListItem struct {
-	Identifier string `json:"identifier"`
-	Name       string `json:"name"`
-}
-
-// GetID returns the Identifier of the ACLListItem.
-func (i ACLListItem) GetID() string {
-	return i.Identifier
+	common.Resource
 }
 
 // ACLGetResponse represents the response of the acl get endpoint.
 type ACLGetResponse struct {
-	CustomerIdentifier         *string              `json:"customer_identifier"`
-	ResellerIdentifier         string               `json:"reseller_identifier"`
-	CriticalOperationPassword  *string              `json:"critical_operation_password"`
-	CriticalOperationConfirmed bool                 `json:"critical_operation_confirmed"`
-	Identifier                 string               `json:"identifier"`
-	Name                       string               `json:"name"`
-	State                      common.State[string] `json:"state"`
-	ParentType                 string               `json:"parent_type"`
-	Frontend                   common.Resource      `json:"frontend"`
-	Backend                    *common.Resource     `json:"backend"`
-	Criterion                  string               `json:"criterion"`
-	Index                      int                  `json:"index"`
-	Value                      string               `json:"value"`
-	Redeploy                   bool                 `json:"redeploy"`
-	AutomationRules            []common.Resource    `json:"automation_rules"`
+	CustomerIdentifier         *string `json:"customer_identifier"`
+	ResellerIdentifier         string  `json:"reseller_identifier"`
+	CriticalOperationPassword  *string `json:"critical_operation_password"`
+	CriticalOperationConfirmed bool    `json:"critical_operation_confirmed"`
+	common.Resource
+	State           common.State[string] `json:"state"`
+	ParentType      string               `json:"parent_type"`
+	Frontend        common.Resource      `json:"frontend"`
+	Backend         *common.Resource     `json:"backend"`
+	Criterion       string               `json:"criterion"`
+	Index           int                  `json:"index"`
+	Value           string               `json:"value"`
+	Redeploy        bool                 `json:"redeploy"`
+	AutomationRules []common.Resource    `json:"automation_rules"`
 }
 
 //counterfeiter:generate -o ../../fake/v1/lbaas . ACLAPI

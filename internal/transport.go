@@ -3,7 +3,7 @@ package internal
 import (
 	"bytes"
 	"context"
-	"encoding/json"
+	"encoding/json/v2"
 	"fmt"
 	"io"
 	"net/http"
@@ -130,7 +130,7 @@ func (t *Transport) do(req *http.Request, response any) error {
 			return fmt.Errorf("unsupported response Content-Type %q", ct) //nolint:err113
 		}
 
-		err = json.NewDecoder(resp.Body).Decode(response)
+		err = json.UnmarshalRead(resp.Body, response)
 		if err != nil {
 			return fmt.Errorf("decoding body: %w", err)
 		}
@@ -157,7 +157,7 @@ func (t *Transport) doRequest(ctx context.Context, method string, endpoint strin
 
 		var reqBody bytes.Buffer
 
-		err := json.NewEncoder(&reqBody).Encode(request)
+		err := json.MarshalWrite(&reqBody, request)
 		if err != nil {
 			return fmt.Errorf("marshalling request: %w", err)
 		}

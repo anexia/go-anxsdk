@@ -74,10 +74,9 @@ type ClusterListItem common.Resource
 
 // ClusterGetResponse represents the response of the cluster get endpoint.
 type ClusterGetResponse struct {
-	CustomerIdentifier             string                                `json:"customer_identifier"`
-	ResellerIdentifier             string                                `json:"reseller_identifier"`
-	Identifier                     string                                `json:"identifier"`
-	Name                           string                                `json:"name"`
+	CustomerIdentifier string `json:"customer_identifier"`
+	ResellerIdentifier string `json:"reseller_identifier"`
+	common.Resource
 	State                          common.State[ClusterState]            `json:"state"`
 	Location                       common.Resource                       `json:"location"`
 	Version                        common.IDTitleTuple[ClusterVersion]   `json:"version"`
@@ -151,10 +150,9 @@ type ClusterUpdateRequest struct {
 
 // ClusterUpdateResponse represents the response of the cluster update endpoint.
 type ClusterUpdateResponse struct {
-	CustomerIdentifier             string                     `json:"customer_identifier"`
-	ResellerIdentifier             string                     `json:"reseller_identifier"`
-	Identifier                     string                     `json:"identifier"`
-	Name                           string                     `json:"name"`
+	CustomerIdentifier string `json:"customer_identifier"`
+	ResellerIdentifier string `json:"reseller_identifier"`
+	common.Resource
 	State                          common.State[ClusterState] `json:"state"`
 	Location                       common.Resource            `json:"location"`
 	Version                        string                     `json:"version"`

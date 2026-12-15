@@ -15,18 +15,12 @@ type LocationListParams struct {
 
 // LocationListItem is an item in the location list response.
 type LocationListItem struct {
-	Identifier string  `json:"identifier"`
-	Code       string  `json:"code"`
-	Name       string  `json:"name"`
-	CityCode   *string `json:"city_code"`
-	Country    *string `json:"country"`
-	Lat        *string `json:"lat"`
-	Lon        *string `json:"lon"`
-}
-
-// GetID returns the Identifier of the [LocationListItem].
-func (l LocationListItem) GetID() string {
-	return l.Identifier
+	common.Resource
+	Code     string  `json:"code"`
+	CityCode *string `json:"city_code"`
+	Country  *string `json:"country"`
+	Lat      *string `json:"lat"`
+	Lon      *string `json:"lon"`
 }
 
 //counterfeiter:generate -o ../../fake/v1/core . LocationsAPI

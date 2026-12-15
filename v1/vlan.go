@@ -18,15 +18,13 @@ type VlanCreateRequest struct {
 
 // VlanCreateResponse defines the response for a vlan create request.
 type VlanCreateResponse struct {
-	Identifier          string `json:"identifier"`
-	Name                string `json:"name"`
+	common.Resource
 	DescriptionCustomer string `json:"description_customer"`
 }
 
 // VlanGetResponse represents a full vlan response.
 type VlanGetResponse struct {
-	Identifier          string                        `json:"identifier"`
-	Name                string                        `json:"name"`
+	common.Resource
 	DescriptionCustomer string                        `json:"description_customer"`
 	DescriptionInternal string                        `json:"description_internal"`
 	RoleText            string                        `json:"role_text"`
@@ -54,8 +52,7 @@ type VlanUpdateRequest struct {
 
 // VlanUpdateResponse is the response of a vlan update operation.
 type VlanUpdateResponse struct {
-	Identifier          string `json:"identifier"`
-	Name                string `json:"name"`
+	common.Resource
 	DescriptionCustomer string `json:"description_customer"`
 }
 
@@ -75,14 +72,8 @@ type VlanFilteredParams struct {
 
 // VlanListItem is an item in vlan list responses.
 type VlanListItem struct {
-	Identifier          string `json:"identifier"`
-	Name                string `json:"name"`
+	common.Resource
 	DescriptionCustomer string `json:"description_customer"`
-}
-
-// GetID returns the Identifier of the [VlanListItem].
-func (v VlanListItem) GetID() string {
-	return v.Identifier
 }
 
 //counterfeiter:generate -o ../fake/v1 . VlansAPI

@@ -31,8 +31,7 @@ func (i ZoneListItem) GetID() string {
 
 // ZoneGetResponse represents the response of the zone get endpoint.
 type ZoneGetResponse struct {
-	Identifier  string   `json:"identifier"`
-	Name        string   `json:"name"`
+	common.Resource
 	Description string   `json:"description"`
 	Location    Location `json:"location"`
 }

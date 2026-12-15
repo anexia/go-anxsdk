@@ -15,14 +15,12 @@ type TagListParams struct {
 
 // TagListItem is an item in the tag list response.
 type TagListItem struct {
-	Identifier string `json:"identifier"`
-	Name       string `json:"name"`
+	common.Resource
 }
 
 // TagGetResponse represents a single tag.
 type TagGetResponse struct {
-	Identifier              string                   `json:"identifier"`
-	Name                    string                   `json:"name"`
+	common.Resource
 	OrganizationAssignments []OrganizationAssignment `json:"organisation_assignments"`
 }
 

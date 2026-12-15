@@ -16,21 +16,19 @@ type LoadBalancerListParams struct {
 
 // LoadBalancerListItem is an item in the load balancer list response.
 type LoadBalancerListItem struct {
-	Identifier string `json:"identifier"`
-	Name       string `json:"name"`
+	common.Resource
 }
 
 // LoadBalancerGetResponse represents the response of the load balancer get endpoint.
 type LoadBalancerGetResponse struct {
-	CustomerIdentifier         *string              `json:"customer_identifier"`
-	ResellerIdentifier         string               `json:"reseller_identifier"`
-	CriticalOperationPassword  *string              `json:"critical_operation_password"`
-	CriticalOperationConfirmed bool                 `json:"critical_operation_confirmed"`
-	Identifier                 string               `json:"identifier"`
-	Name                       string               `json:"name"`
-	State                      common.State[string] `json:"state"`
-	IPAddress                  string               `json:"ip_address"`
-	AutomationRules            []common.Resource    `json:"automation_rules"`
+	CustomerIdentifier         *string `json:"customer_identifier"`
+	ResellerIdentifier         string  `json:"reseller_identifier"`
+	CriticalOperationPassword  *string `json:"critical_operation_password"`
+	CriticalOperationConfirmed bool    `json:"critical_operation_confirmed"`
+	common.Resource
+	State           common.State[string] `json:"state"`
+	IPAddress       string               `json:"ip_address"`
+	AutomationRules []common.Resource    `json:"automation_rules"`
 }
 
 //counterfeiter:generate -o ../../fake/v2/lbaas . LoadBalancerAPI

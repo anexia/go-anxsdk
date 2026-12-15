@@ -22,9 +22,8 @@ type PermissionGroupListParams struct {
 
 // PermissionGroup is an item in the permission group list response.
 type PermissionGroup struct {
-	Comment                string            `json:"comment"`
-	Identifier             string            `json:"identifier"`
-	Name                   string            `json:"name"`
+	Comment string `json:"comment"`
+	common.Resource
 	Permissions            []common.Resource `json:"permissions"`
 	Visible                bool              `json:"visible"`
 	OrganizationIdentifier string            `json:"organization_identifier"`

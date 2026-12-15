@@ -11,8 +11,7 @@ import (
 
 // InfoGetResponse represents the response of the info get endpoint.
 type InfoGetResponse struct {
-	Identifier                     string                    `json:"identifier"`
-	Name                           string                    `json:"name"`
+	common.Resource
 	CustomName                     string                    `json:"custom_name"`
 	GuestOS                        string                    `json:"guest_os"`
 	Firmware                       string                    `json:"firmware"`
