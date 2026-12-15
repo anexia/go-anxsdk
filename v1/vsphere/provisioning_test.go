@@ -28,10 +28,13 @@ func TestProvisioningClient_Deprovision(t *testing.T) {
 
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
-		_ = json.MarshalWrite(w, map[string]any{
+		if err := json.MarshalWrite(w, map[string]any{
 			"identifier":                 "vm-identifier",
 			"delete_will_be_executed_at": "2026-01-01T00:00:00Z",
-		})
+		}); err != nil {
+			t.Errorf("failed to write response: %v", err)
+			return
+		}
 	})
 	defer ts.Close()
 
