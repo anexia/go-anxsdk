@@ -38,11 +38,14 @@ func TestTransport_Get_Success(t *testing.T) {
 
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
-		_ = json.MarshalWrite(w, map[string]any{
+		if err := json.MarshalWrite(w, map[string]any{
 			"data": map[string]any{
 				"message": "ok",
 			},
-		})
+		}); err != nil {
+			t.Errorf("failed to write response: %v", err)
+			return
+		}
 	})
 	defer ts.Close()
 
@@ -80,11 +83,14 @@ func TestTransport_Get_SuccessWithAllAttributes(t *testing.T) {
 
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
-		_ = json.MarshalWrite(w, map[string]any{
+		if err := json.MarshalWrite(w, map[string]any{
 			"data": map[string]any{
 				"message": "ok",
 			},
-		})
+		}); err != nil {
+			t.Errorf("failed to write response: %v", err)
+			return
+		}
 	})
 	defer ts.Close()
 
@@ -123,11 +129,14 @@ func TestTransport_Post_Success(t *testing.T) {
 
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
-		_ = json.MarshalWrite(w, map[string]any{
+		if err := json.MarshalWrite(w, map[string]any{
 			"data": map[string]any{
 				"id": "123",
 			},
-		})
+		}); err != nil {
+			t.Errorf("failed to write response: %v", err)
+			return
+		}
 	})
 	defer ts.Close()
 
@@ -162,9 +171,12 @@ func TestTransport_DeleteWithResponse_Success(t *testing.T) {
 
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
-		_ = json.MarshalWrite(w, map[string]any{
+		if err := json.MarshalWrite(w, map[string]any{
 			"id": "123",
-		})
+		}); err != nil {
+			t.Errorf("failed to write response: %v", err)
+			return
+		}
 	})
 	defer ts.Close()
 
@@ -362,7 +374,10 @@ func TestTransport_PreValidate_SendsValidRequest(t *testing.T) {
 
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
-		_ = json.MarshalWrite(w, map[string]any{"id": "123"})
+		if err := json.MarshalWrite(w, map[string]any{"id": "123"}); err != nil {
+			t.Errorf("failed to write response: %v", err)
+			return
+		}
 	})
 	defer ts.Close()
 
@@ -437,7 +452,10 @@ func TestTransport_PreValidate_SkippedForBodylessRequests(t *testing.T) {
 	// arrange
 	ts := newTestServer(t, func(w http.ResponseWriter, _ *http.Request) {
 		w.WriteHeader(http.StatusOK)
-		_ = json.MarshalWrite(w, map[string]any{})
+		if err := json.MarshalWrite(w, map[string]any{}); err != nil {
+			t.Errorf("failed to write response: %v", err)
+			return
+		}
 	})
 	defer ts.Close()
 
