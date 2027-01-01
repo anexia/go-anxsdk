@@ -27,7 +27,7 @@ jobs:
         uses: extractions/setup-just@v4
 
       - name: install golangci-lint
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v10
         with:
           version: latest
 
